@@ -15,7 +15,7 @@ namespace DingoProjectAppStructure.Tests.Editor
     [InitializeOnLoad]
     public static class ApplicationLifetimeTechnicalTestMenu
     {
-        public const string MENU = "Dingo SDK/Technical Tests/Run Application Lifetime";
+        public const string MENU = "Technical Tests/Dingo SDK/Run Application Lifetime Tests";
         public const string ACTIVE_KEY = "DingoProjectAppStructure.ApplicationLifetimeTests.Active";
         public const string RESULT_DIRECTORY = "Temp/DingoProjectAppStructure";
         public const string RESULT_PATH = RESULT_DIRECTORY + "/ApplicationLifetime.xml";

@@ -1,0 +1,23 @@
+{
+  "name": "DingoProjectAppStructure.Tests.Editor",
+  "references": [
+    "DingoProjectAppStructure",
+    "AppStructure",
+    "Dingo.UnityExtensions",
+    "AYellowpaper.SerializedCollections",
+    "UniTask",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

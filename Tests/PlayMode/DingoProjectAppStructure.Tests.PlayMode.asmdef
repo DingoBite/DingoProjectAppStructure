@@ -1,0 +1,17 @@
+{
+  "name": "DingoProjectAppStructure.Tests.PlayMode",
+  "references": [
+    "DingoProjectAppStructure",
+    "Dingo.UnityExtensions",
+    "UnityEngine.TestRunner"
+  ],
+  "includePlatforms": [],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "DingoProjectAppStructure",
+  "references": [
+    "AppStructure",
+    "Dingo.UnityExtensions",
+    "UniTask",
+    "AYellowpaper.SerializedCollections",
+    "NaughtyAttributes.Core",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [],
+  "autoReferenced": true
+}
