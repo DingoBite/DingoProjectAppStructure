@@ -23,7 +23,11 @@ namespace DingoProjectAppStructure.Core
             }
             if (root.ModelsByTypes.ContainsKey(typeof(T)))
             {
+#if UNITY_EDITOR || UNITY_INCLUDE_INSTRUMENTATION || ENABLE_PROFILER
+                throw new InvalidOperationException($"{typeof(T).Name} is already registered. {root.DescribeDuplicate<T>()}");
+#else
                 throw new InvalidOperationException($"{typeof(T).Name} is already registered.");
+#endif
             }
 
             return RegisterOwned(create, bind, owner =>
@@ -52,7 +56,11 @@ namespace DingoProjectAppStructure.Core
             }
             if (root.ViewModelBasesByTypes.ContainsKey(typeof(T)))
             {
+#if UNITY_EDITOR || UNITY_INCLUDE_INSTRUMENTATION || ENABLE_PROFILER
+                throw new InvalidOperationException($"{typeof(T).Name} is already registered. {root.DescribeDuplicate<T>()}");
+#else
                 throw new InvalidOperationException($"{typeof(T).Name} is already registered.");
+#endif
             }
 
             return RegisterOwned(create, bind, owner =>

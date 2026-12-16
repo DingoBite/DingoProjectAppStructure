@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -48,7 +48,18 @@ namespace DingoProjectAppStructure.Core.Model
                 try
                 {
                     if (appModelBase is HardLinkAppModelBase hardLinkAppModelBase)
+                    {
+#if UNITY_EDITOR || UNITY_INCLUDE_INSTRUMENTATION || ENABLE_PROFILER
+                        // Attribute only the synchronous lookup portion. The root is shared while awaits yield.
+                        Task pending;
+                        using (TraceDependencies(hardLinkAppModelBase, DependencyPhase.LateBinding))
+                        using (ExternalDependencies?.TraceDependencies(hardLinkAppModelBase, DependencyPhase.LateBinding) ?? default)
+                            pending = hardLinkAppModelBase.PostInitialize(ExternalDependencies);
+                        await pending;
+#else
                         await hardLinkAppModelBase.PostInitialize(ExternalDependencies);
+#endif
+                    }
                 }
                 catch (Exception e)
                 {
